@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crédito Personal N| Simulador</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>CRÉDITO PERSONAL </h1>
+            <p class="fecha" id="fecha"></p>
+        </div>
+
+        <div class="formulario">
+            <div class="form-grid">
+                <div class="campo">
+                    <label>Nombre del cliente:</label>
+                    <input type="text" id="cliente" placeholder="Ingrese nombre completo">
+                </div>
+                <div class="campo">
+                    <label>Plazo:</label>
+                    <select id="plazo">
+                        <option value="">Seleccione plazo</option>
+                        <option value="12">12 meses</option>
+                        <option value="24">24 meses</option>
+                        <option value="36">36 meses</option>
+                        <option value="48">48 meses</option>
+                        <option value="60">60 meses</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Tasa de interés anual:</label>
+                    <select id="tasa">
+                        <option value="">Seleccione tasa</option>
+                        <option value="15">15% </option>
+                        <option value="18">18% </option>
+                        <option value="20">20% </option>
+                        <option value="22">22% </option>
+                        <option value="25">25% </option>
+                        <option value="28">28% </option>
+                        <option value="30">30% </option>
+                        <option value="32">32% </option>
+                        <option value="34">34% </option>
+                        <option value="36">36% </option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label>Monto autorizado:</label>
+                    <div class="input-con-simbolo">
+                        <span class="simbolo izquierdo">$</span>
+                        <input type="number" id="monto" step="1000" placeholder="Ej: 70000">
+                    </div>
+                </div>
+                <div class="campo">
+                    <label>Comisión por apertura con IVA:</label>
+                    <div class="comision-doble">
+                        <select id="comisionPorcentaje">
+                            <option value="">Seleccione %</option>
+                            <option value="0.5">0.50%</option>
+                            <option value="0.75">0.75%</option>
+                            <option value="1.00">1.00%</option>
+                            <option value="1.16">1.16%</option>
+                            <option value="1.50">1.50%</option>
+                            <option value="2.00">2.00%</option>
+                            <option value="2.50">2.50%</option>
+                            <option value="3.00">3.00%</option>
+                        </select>
+                        <span class="comision-separador">=</span>
+                        <div class="input-con-simbolo">
+                            <span class="simbolo izquierdo">$</span>
+                            <input type="text" id="comisionCantidad" readonly disabled placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+                <div class="campo">
+                    <label>Total a financiar:</label>
+                    <div class="input-con-simbolo">
+                        <span class="simbolo izquierdo">$</span>
+                        <input type="text" id="totalFinanciar" readonly disabled>
+                    </div>
+                </div>
+                <div class="campo">
+                    <label>CAT (Costo Anual Total):</label>
+                    <div class="input-con-simbolo">
+                        <input type="text" id="cat" readonly disabled>
+                        <span class="simbolo">%</span>
+                    </div>
+                </div>
+                <div class="campo">
+                    <label>Pago por mil:</label>
+                    <div class="input-con-simbolo">
+                        <span class="simbolo izquierdo">$</span>
+                        <input type="text" id="pagoPorMil" readonly disabled>
+                    </div>
+                </div>
+                <div class="campo">
+                    <label>Fecha de generación:</label>
+                    <div class="input-con-simbolo">
+                        <input type="text" id="fechaGeneracion" readonly disabled>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button id="btn-calcular" class="btn btn-primary">Ver Tabla</button>
+                <button id="btn-limpiar" class="btn btn-secondary">Limpiar</button>
+            </div>
+        </div>
+
+        <div id="tabla-container" style="display: none;">
+            <div class="titulo-fecha">
+                <h2>Cotización</h2>
+                <p class="fecha-generacion" id="fecha-tabla"></p>
+            </div>
+            <p class="instruccion">Ingrese los prepagos en la columna correspondiente. Los cálculos se actualizarán automáticamente.</p>
+            <div class="tabla-scroll">
+                <table id="tabla-cotizacion">
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th>Saldo de Capital</th>
+                            <th>Pago a Capital</th>
+                            <th>Pago de Interés Ordinarios</th>
+                            <th>Pago Fijo Mensual</th>
+                            <th>Pago IVA Intereses</th>
+                            <th>Pago Mensual Total</th>
+                            <th>Prepagos</th>
+                        </tr>
+                        <tr class="subheader">
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th>(16%)</th>
+                            <th></th>
+                            <th>(Abono extra a capital)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-body"></tbody>
+                </table>
+            </div>
+            <p class="nota">* IVA calculado sobre los intereses ordinarios</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
